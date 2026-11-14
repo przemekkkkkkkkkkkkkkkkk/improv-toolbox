@@ -113,6 +113,14 @@ Revisit post-launch.
 ---
 
 ## 7. iOS submission 🤝
+> **Release gate (since 2026-11-13): every iOS upload goes through `npm run release:ios`.**
+> It refuses to upload unless the tree is clean, `npm run verify` passes (lint, types, unit,
+> build, e2e), and the Release build launches on a simulator running the **same iOS major as
+> the SDK** it was built with, stays alive 20s and gets past the splash. 1.1 build 3 shipped
+> crashing on iOS 27 because it was never launched there. Never upload from Xcode Organizer.
+> No matching simulator → `xcodebuild -downloadPlatform iOS`. Still install from TestFlight on
+> a real iPhone before submitting. Web: the `pre-push` hook runs `npm run verify` (main deploys).
+
 - ✅ Release **archive builds and signs** (verified 2026-07-06):
   `xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -destination 'generic/platform=iOS' -archivePath ios/App/output/App.xcarchive archive DEVELOPMENT_TEAM=<team> -allowProvisioningUpdates` 🤖
 - ✅ **Accept the updated Program License Agreement** — done 2026-07-12 (propagation took a few minutes)

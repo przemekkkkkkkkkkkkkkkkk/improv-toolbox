@@ -16,15 +16,19 @@
     "ios:dev": "node scripts/dev-ios.mjs",
     "ios:standalone": "node scripts/dev-ios.mjs --standalone",
     "ios:devices": "npx cap run ios --list",
+    "release:ios": "node scripts/release-ios.mjs",
     "setup:revenuecat": "node scripts/setup-revenuecat.mjs",
     "assets:native": "node scripts/generate-native-assets.mjs && npx @capacitor/assets generate --ios --iconBackgroundColor '#0B0E0B' --splashBackgroundColor '#0B0E0B' --splashBackgroundColorDark '#0B0E0B'",
     "lint": "eslint .",
+    "typecheck": "tsc -b --noEmit",
+    "verify": "npm run lint && npm run typecheck && npm test && npm run build:en && npm run test:e2e",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "PLAYWRIGHT_BROWSERS_PATH=~/.cache/ms-playwright playwright test",
-    "test:e2e:ui": "PLAYWRIGHT_BROWSERS_PATH=~/.cache/ms-playwright playwright test --ui"
+    "test:e2e:ui": "PLAYWRIGHT_BROWSERS_PATH=~/.cache/ms-playwright playwright test --ui",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@aptabase/web": "^0.5.0",

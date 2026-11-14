@@ -1,0 +1,5 @@
+#!/bin/sh
+# Pushing to main deploys the website (Vercel). Nothing ships unless the full gate passes.
+# Emergency bypass: git push --no-verify (don't).
+echo "pre-push: npm run verify (lint, types, unit, build, e2e)…"
+npm run verify || { echo "\n✖ PUSH BLOCKED: npm run verify failed."; exit 1; }
