@@ -19,6 +19,8 @@ export default defineConfig({
       '**/dist-ssr/**',
       '**/build/**',
       '**/.react-router/**',
+      'ios/**',
+      'android/**',
       '**/.claude/**',
       '**/.agents/**',
       '**/.gemini/**',
