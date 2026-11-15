@@ -7,7 +7,7 @@ test.describe('Monologue Seeds', () => {
   });
 
   test('shows heading', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Monologue Seeds' })).toBeVisible();
+    await expect(page.getByRole('main').getByText('Monologue Seeds', { exact: true })).toBeVisible();
   });
 
   test('shows a seed card with text', async ({ page }) => {

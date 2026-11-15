@@ -12,9 +12,10 @@ test.describe('Scene Generator', () => {
 
   test('renders three main scene cards (location, relationship, situation)', async ({ page }) => {
     await expect(page.getByText('Regenerate all')).toBeVisible();
-    // Each card has a 🎲 regenerate button (aria-label="Regenerate")
-    const regenBtns = page.getByRole('button', { name: 'Regenerate', exact: true });
-    await expect(regenBtns).toHaveCount(3); // location, relationship, situation
+    // Each card has a regenerate button labelled with its category
+    for (const name of ['Location', 'Relationship', 'Situation']) {
+      await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+    }
   });
 
   test('regenerate-all button changes at least one card value', async ({ page }) => {
@@ -30,12 +31,13 @@ test.describe('Scene Generator', () => {
     expect(changed).toBe(true);
   });
 
-  test('individual 🎲 regenerates only that card', async ({ page }) => {
+  test('individual regenerate changes only that card', async ({ page }) => {
     const cards = page.locator('p.font-medium');
+    await expect(cards).toHaveCount(3);
     const beforeAll = await cards.allTextContents();
 
     // click first card's regenerate button
-    await page.getByRole('button', { name: 'Regenerate', exact: true }).first().click();
+    await page.getByRole('button', { name: 'Location', exact: true }).click();
     const afterAll = await cards.allTextContents();
 
     // The other two cards should stay the same
@@ -45,31 +47,29 @@ test.describe('Scene Generator', () => {
 
   test('genre filter buttons are shown', async ({ page }) => {
     await expect(page.getByText('Genre')).toBeVisible();
-    // All six genre emojis should be visible
-    for (const emoji of ['✨', '😄', '😢', '❤️', '😱', '🤪', '🏛️']) {
-      await expect(page.locator('button', { hasText: emoji }).first()).toBeVisible();
+    for (const name of ['All', 'Comedy', 'Drama', 'Romantic', 'Thriller', 'Absurd', 'Historical']) {
+      await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
     }
   });
 
   test('clicking a genre filter activates it', async ({ page }) => {
-    const comedyBtn = page.locator('button').filter({ hasText: '😄' });
+    const comedyBtn = page.getByRole('button', { name: 'Comedy', exact: true });
     await comedyBtn.click();
-    // Active genre button gets solid bg class
-    await expect(comedyBtn).toHaveClass(/bg-emerald-500/);
+    await expect(comedyBtn).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('show/hide extras toggle reveals mood and time period cards', async ({ page }) => {
-    const extrasBtn = page.getByRole('button', { name: /▼|Show extras/i });
-    await extrasBtn.click();
-    // After expanding, there should be 5 regenerate buttons total
-    const regenBtns = page.getByRole('button', { name: 'Regenerate', exact: true });
-    await expect(regenBtns).toHaveCount(5);
+    await page.getByRole('button', { name: 'Show era & mood' }).click();
+    for (const name of ['Mood', 'Era']) {
+      await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+    }
   });
 
   test('hide extras collapses back to 3 cards', async ({ page }) => {
-    await page.getByRole('button', { name: /▼/ }).click();
-    await page.getByRole('button', { name: /▲/ }).click();
-    const regenBtns = page.getByRole('button', { name: 'Regenerate', exact: true });
-    await expect(regenBtns).toHaveCount(3);
+    await page.getByRole('button', { name: 'Show era & mood' }).click();
+    await page.getByRole('button', { name: 'Hide details' }).click();
+    await expect(page.getByRole('button', { name: 'Mood', exact: true })).not.toBeVisible();
+    await expect(page.getByRole('button', { name: 'Era', exact: true })).not.toBeVisible();
+    await expect(page.locator('p.font-medium')).toHaveCount(3);
   });
 });

@@ -11,9 +11,8 @@ test.describe('Status Randomizer', () => {
   });
 
   test('shows player count selector', async ({ page }) => {
-    // Should have increment/decrement or count buttons
-    const btns = page.getByRole('button');
-    expect(await btns.count()).toBeGreaterThan(1);
+    // Decrement / increment steppers
+    await expect(page.getByRole('button', { name: 'Players' })).toHaveCount(2);
   });
 
   test('shows a "draw" or "assign" action button', async ({ page }) => {

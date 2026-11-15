@@ -5,8 +5,10 @@ export async function setEnglish(page: Page) {
   void page;
 }
 
-/** Navigate to a route with English forced. */
+/** Navigate to a route with English forced and the first-run intro tour dismissed. */
 export async function goTo(page: Page, path: string) {
   await setEnglish(page);
-  await page.goto(path);
+  await page.addInitScript(() => localStorage.setItem('introSeen', '1'));
+  // Pages are prerendered; wait for the client bundle so clicks aren't lost before hydration.
+  await page.goto(path, { waitUntil: 'networkidle' });
 }

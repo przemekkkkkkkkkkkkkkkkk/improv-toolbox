@@ -27,14 +27,14 @@ test.describe('BPM Metronome', () => {
   });
 
   test('BPM can be increased via + button', async ({ page }) => {
-    const incBtn = page.getByRole('button', { name: '+1' });
+    const incBtn = page.getByRole('button', { name: '+1 BPM' });
     await incBtn.click();
     // BPM should increment to 81
     await expect(page.getByText('81', { exact: true })).toBeVisible();
   });
 
-  test('BPM can be decreased via − button', async ({ page }) => {
-    const decBtn = page.getByRole('button', { name: '−1' });
+  test('BPM can be decreased via - button', async ({ page }) => {
+    const decBtn = page.getByRole('button', { name: '-1 BPM' });
     await decBtn.click();
     await expect(page.getByText('79', { exact: true })).toBeVisible();
   });

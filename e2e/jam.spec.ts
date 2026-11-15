@@ -1,5 +1,9 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { goTo } from './helpers';
+
+/** A queued game's name (a paragraph, unlike the quick-add chip buttons). */
+const queueItem = (page: Page, name: string) =>
+  page.getByRole('main').getByRole('paragraph').filter({ hasText: new RegExp(`^${name}$`) });
 
 test.describe('Jam Caller Board — build mode', () => {
   test.beforeEach(async ({ page }) => {
@@ -21,14 +25,14 @@ test.describe('Jam Caller Board — build mode', () => {
   test('can add a custom item via text input', async ({ page }) => {
     await page.getByPlaceholder(/add|game|name/i).fill('Harold');
     await page.getByRole('button', { name: 'Add' }).click();
-    await expect(page.locator('p[class*="truncate"]').filter({ hasText: 'Harold' })).toBeVisible();
+    await expect(queueItem(page, 'Harold')).toBeVisible();
   });
 
   test('can add a custom item by pressing Enter', async ({ page }) => {
     const input = page.getByPlaceholder(/add|game|name/i);
     await input.fill('Montage');
     await input.press('Enter');
-    await expect(page.locator('p[class*="truncate"]').filter({ hasText: 'Montage' })).toBeVisible();
+    await expect(queueItem(page, 'Montage')).toBeVisible();
   });
 
   test('Start Show button appears after adding an item', async ({ page }) => {
@@ -39,8 +43,7 @@ test.describe('Jam Caller Board — build mode', () => {
 
   test('can add a format via quick-add chips', async ({ page }) => {
     // Find any quick-add chip and click it
-    const chips = page.locator('[class*="rounded-full"][class*="border-purple"]');
-    await chips.first().click();
+    await page.getByRole('button', { name: 'Harold', exact: true }).click();
     // Queue should have 1 item now
     await expect(page.getByRole('button', { name: /Start Show/i })).toBeVisible();
   });
@@ -48,7 +51,8 @@ test.describe('Jam Caller Board — build mode', () => {
   test('can remove an item from the queue', async ({ page }) => {
     await page.getByPlaceholder(/add|game|name/i).fill('Test Game');
     await page.getByRole('button', { name: 'Add' }).click();
-    await page.getByRole('button', { name: '✕' }).click();
+    // The remove button is the only button in the queue row.
+    await queueItem(page, 'Test Game').locator('xpath=../..').getByRole('button').click();
     // Item should be gone
     await expect(page.getByText('Test Game')).not.toBeVisible();
   });
@@ -71,8 +75,9 @@ test.describe('Jam Caller Board — show mode', () => {
     await page.getByRole('button', { name: /Start Show/i }).click();
   });
 
-  test('enters show mode with a full-screen purple overlay', async ({ page }) => {
-    await expect(page.locator('[class*="bg-purple-900"]')).toBeVisible();
+  test('enters show mode with a full-screen overlay', async ({ page }) => {
+    await expect(page.getByRole('heading', { name: 'Jam Caller Board' })).not.toBeVisible();
+    await expect(page.getByRole('button', { name: 'Next' })).toBeVisible();
   });
 
   test('shows the item name in large text', async ({ page }) => {
@@ -85,7 +90,7 @@ test.describe('Jam Caller Board — show mode', () => {
 
   test('Next button advances and shows done screen after last item', async ({ page }) => {
     await page.getByRole('button', { name: /Next/i }).click();
-    await expect(page.locator('[class*="text-7xl"]')).toBeVisible(); // 🎉 emoji
+    await expect(page.getByText("That's a wrap!")).toBeVisible();
   });
 
   test('Exit button leaves show mode', async ({ page }) => {

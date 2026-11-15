@@ -31,17 +31,17 @@ test.describe('Workshop Timer', () => {
   });
 
   test('Start button is present', async ({ page }) => {
-    await expect(page.getByRole('button', { name: /▶.*Start/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Start', exact: true })).toBeVisible();
   });
 
   test('Start changes button to Pause', async ({ page }) => {
-    await page.getByRole('button', { name: /▶.*Start/i }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
     await expect(page.getByRole('button', { name: /Pause/i })).toBeVisible();
   });
 
   test('Pause stops the timer', async ({ page }) => {
     await page.getByRole('button', { name: '30s' }).click();
-    await page.getByRole('button', { name: /▶.*Start/i }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
     await page.waitForTimeout(1200);
     await page.getByRole('button', { name: /Pause/i }).click();
     const display = await page.getByText(/\d{2}:\d{2}/).textContent();
@@ -52,21 +52,21 @@ test.describe('Workshop Timer', () => {
 
   test('Reset button restores original time', async ({ page }) => {
     await page.getByRole('button', { name: '30s' }).click();
-    await page.getByRole('button', { name: /▶.*Start/i }).click();
+    await page.getByRole('button', { name: 'Start', exact: true }).click();
     await page.waitForTimeout(1500);
-    await page.getByRole('button', { name: '↩' }).click();
+    await page.getByRole('button', { name: 'Reset' }).click();
     await expect(page.getByText('00:30')).toBeVisible();
   });
 
   test('fullscreen button enters fullscreen overlay', async ({ page }) => {
-    await page.getByRole('button', { name: '⛶' }).click();
+    await page.getByRole('button', { name: 'Fullscreen' }).click();
     // Fullscreen overlay contains the timer in large text and exit button
-    await expect(page.getByRole('button', { name: /✕.*Exit/i })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Exit' })).toBeVisible();
   });
 
   test('can exit fullscreen', async ({ page }) => {
-    await page.getByRole('button', { name: '⛶' }).click();
-    await page.getByRole('button', { name: /✕.*Exit/i }).click();
+    await page.getByRole('button', { name: 'Fullscreen' }).click();
+    await page.getByRole('button', { name: 'Exit' }).click();
     await expect(page.getByRole('heading', { name: 'Workshop Timer' })).toBeVisible();
   });
 

@@ -7,7 +7,7 @@ test.describe('Scene Constraint Cards', () => {
   });
 
   test('shows heading', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Scene Constraint Cards' })).toBeVisible();
+    await expect(page.getByRole('main').getByText('Scene Constraint Cards', { exact: true })).toBeVisible();
   });
 
   test('shows a constraint with text', async ({ page }) => {

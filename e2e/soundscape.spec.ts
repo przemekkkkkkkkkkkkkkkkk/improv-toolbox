@@ -13,9 +13,9 @@ test.describe('Soundscape', () => {
   });
 
   test('renders soundscape track buttons', async ({ page }) => {
-    // Each track is a clickable button/card
-    const trackBtns = page.locator('button').filter({ hasText: /Rain|City|Forest|Cafe|Storm|Fireplace|Ocean|Elevator/i });
-    expect(await trackBtns.count()).toBeGreaterThanOrEqual(4);
+    for (const name of ['Rain', 'City', 'Forest', 'Café', 'Storm', 'Fireplace', 'Ocean', 'Elevator']) {
+      await expect(page.getByRole('button', { name, exact: true })).toBeVisible();
+    }
   });
 
   test('clicking a track selects it (shows active state)', async ({ page }) => {

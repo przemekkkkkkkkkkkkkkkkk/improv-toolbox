@@ -7,7 +7,7 @@ test.describe('Reflection Prompts', () => {
   });
 
   test('shows heading', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Reflection Prompts' })).toBeVisible();
+    await expect(page.getByRole('main').getByText('Reflection Prompts', { exact: true })).toBeVisible();
   });
 
   test('displays a prompt question', async ({ page }) => {
@@ -17,7 +17,7 @@ test.describe('Reflection Prompts', () => {
   });
 
   test('Next question button advances to the next prompt', async ({ page }) => {
-    const textEl = page.locator('p[class*="text-xl"]').first();
+    const textEl = page.locator('.animate-draw-in');
     const before = await textEl.textContent();
     await page.getByRole('button', { name: /Next question/i }).click();
     const after = await textEl.textContent();

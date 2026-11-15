@@ -11,19 +11,19 @@ test.describe('Story Spine', () => {
   });
 
   test('renders 6 beat rows', async ({ page }) => {
-    // Each beat has a 🎲 reroll button
-    const rerollBtns = page.locator('button').filter({ hasText: '↺' });
+    // Each beat has a Reroll button
+    const rerollBtns = page.getByRole('button', { name: 'Reroll' });
     await expect(rerollBtns).toHaveCount(6);
   });
 
   test('each beat has a non-empty seed text', async ({ page }) => {
-    const seeds = page.locator('p[class*="font-bold text-gray-900"]');
-    const count = await seeds.count();
-    expect(count).toBeGreaterThanOrEqual(6);
+    const seeds = page.locator('p[class*="font-bold text-ink"]');
+    await expect(seeds).toHaveCount(6);
+    for (let i = 0; i < 6; i++) await expect(seeds.nth(i)).not.toBeEmpty();
   });
 
   test('"New story" button regenerates all beats', async ({ page }) => {
-    const firstSeed = page.locator('p[class*="font-bold text-gray-900"]').first();
+    const firstSeed = page.locator('p[class*="font-bold text-ink"]').first();
     const before = await firstSeed.textContent();
 
     let changed = false;
@@ -35,10 +35,11 @@ test.describe('Story Spine', () => {
     expect(changed).toBe(true);
   });
 
-  test('individual 🎲 rerolls change only that beat', async ({ page }) => {
-    const seeds = page.locator('p[class*="font-bold text-gray-900"]');
+  test('individual rerolls change only that beat', async ({ page }) => {
+    const seeds = page.locator('p[class*="font-bold text-ink"]');
+    await expect(seeds).toHaveCount(6);
     const allBefore = await seeds.allTextContents();
-    await page.locator('button').filter({ hasText: '↺' }).first().click();
+    await page.getByRole('button', { name: 'Reroll' }).first().click();
     const allAfter = await seeds.allTextContents();
     // Other beats should remain the same
     for (let i = 1; i < allBefore.length; i++) {

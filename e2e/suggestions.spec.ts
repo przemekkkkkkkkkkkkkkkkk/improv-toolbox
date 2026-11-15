@@ -7,7 +7,7 @@ test.describe('Audience Suggestions', () => {
   });
 
   test('shows heading', async ({ page }) => {
-    await expect(page.getByRole('heading', { name: 'Audience Suggestions' })).toBeVisible();
+    await expect(page.getByRole('main').getByText('Audience Suggestions', { exact: true })).toBeVisible();
   });
 
   test('renders a suggestion card', async ({ page }) => {
@@ -24,13 +24,12 @@ test.describe('Audience Suggestions', () => {
   test('switching category changes the displayed suggestion', async ({ page }) => {
     await page.getByRole('button', { name: 'Occupation' }).click();
     // The Occupation button should become active (highlighted)
-    await expect(page.getByRole('button', { name: 'Occupation' })).toHaveClass(/bg-indigo/);
+    await expect(page.getByRole('button', { name: 'Occupation' })).toHaveAttribute('aria-pressed', 'true');
   });
 
   test('"Draw" button picks a new suggestion from the same category', async ({ page }) => {
     const drawBtn = page.getByRole('button', { name: /Draw|Next/i });
-    // Use the specific large suggestion text element (text-3xl font-bold)
-    const textEl = page.locator('p[class*="text-3xl"]').first();
+    const textEl = page.locator('.animate-draw-in');
     const before = await textEl.textContent();
 
     let changed = false;

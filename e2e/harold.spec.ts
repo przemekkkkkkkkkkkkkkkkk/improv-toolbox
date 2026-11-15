@@ -11,8 +11,7 @@ test.describe('Harold Format Page', () => {
   });
 
   test('renders multiple sections of Harold info', async ({ page }) => {
-    const sections = page.locator('p[class*="uppercase tracking-wider"]');
-    expect(await sections.count()).toBeGreaterThanOrEqual(2);
+    await expect(page.getByRole('main').getByText(/^Round \d$/)).toHaveCount(3);
   });
 
   test('Harold content has meaningful text', async ({ page }) => {
