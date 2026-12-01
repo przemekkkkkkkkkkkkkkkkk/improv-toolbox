@@ -34,7 +34,7 @@ export function SplashPage() {
   const [query, setQuery] = useState('');
   const { favorites, toggleFavorite } = useFavoriteTools();
   const appTitle = t('app.title');
-  const mastheadTitleSize = appTitle.length > 16 ? 'text-[42px]' : 'text-[52px]';
+  const mastheadTitleSize = appTitle.length > 16 ? 'text-[42px]' : 'text-[50px]';
 
   // Tile labels fall back through the existing key namespaces so every tool is named.
   const label = (name: FavoriteToolName) =>
