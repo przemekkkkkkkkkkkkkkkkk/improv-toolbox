@@ -85,6 +85,18 @@ test.describe('Community — find your stage', () => {
     expect(sent[0]).toContain('group');
   });
 
+  test('drops the awaiting-approval copy once the place is listed, even under another URL', async ({ page }) => {
+    await page.evaluate(() =>
+      localStorage.setItem(
+        'community.pending',
+        JSON.stringify([{ name: 'Improv Kingston', city: 'Kingston', countryName: 'Canada', kinds: ['theater'], url: 'improvkingston.com/shows' }]),
+      ),
+    );
+    await page.reload();
+    await expect(page.getByRole('link', { name: /^Improv Kingston/ })).toHaveCount(1);
+    await expect(page.getByText('Awaiting approval')).toHaveCount(0);
+  });
+
   test('has its own bottom-nav tab and is not a More tool', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await goTo(page, '/wheel');
