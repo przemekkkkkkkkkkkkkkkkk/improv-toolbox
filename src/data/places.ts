@@ -36,6 +36,7 @@ export const IMPROV_PLACES: ImprovPlace[] = [
   { name: 'Upright Citizens Brigade', city: 'Los Angeles', country: 'US', kinds: TS, url: 'https://ucbcomedy.com' },
   { name: 'The Groundlings', city: 'Los Angeles', country: 'US', kinds: TS, url: 'https://www.groundlings.com' },
   { name: 'Impro Theatre', city: 'Los Angeles', country: 'US', kinds: GS, url: 'https://www.improtheatre.com' },
+  { name: 'Mockingbird Improv', city: 'San Diego', country: 'US', kinds: TS, url: 'https://www.mockingbirdimprov.org' },
   { name: 'iO Theater', city: 'Chicago', country: 'US', kinds: TS, url: 'https://ioimprov.com' },
   { name: 'The Second City', city: 'Chicago', country: 'US', kinds: TS, url: 'https://www.secondcity.com' },
   { name: 'The Annoyance Theatre', city: 'Chicago', country: 'US', kinds: TS, url: 'https://www.theannoyance.com' },
