@@ -45,7 +45,12 @@ function savePending(list: Suggestion[]) {
 function urlKey(url: string) {
   return url.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/\/+$/, '');
 }
-const LISTED = new Set(IMPROV_PLACES.map((p) => urlKey(p.url)));
+/** Same name and city — catches a listed place whose URL differs from the one sent. */
+function nameKey(p: Pick<ImprovPlace, 'name' | 'city'>) {
+  return `${fold(p.name.trim())}|${fold(p.city.trim())}`;
+}
+const LISTED = new Set(IMPROV_PLACES.flatMap((p) => [urlKey(p.url), nameKey(p)]));
+const isListed = (p: Suggestion) => LISTED.has(urlKey(p.url)) || LISTED.has(nameKey(p));
 
 /** Case- and diacritic-insensitive ("lodz" finds "Łódź"). */
 function fold(text: string) {
@@ -69,7 +74,7 @@ export function CommunityPage() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [pending, setPending] = useState(() => loadPending().filter((p) => !LISTED.has(urlKey(p.url))));
+  const [pending, setPending] = useState(() => loadPending().filter((p) => !isListed(p)));
   const noticeRef = useRef<HTMLParagraphElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
 
