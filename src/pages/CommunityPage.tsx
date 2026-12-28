@@ -49,8 +49,11 @@ function urlKey(url: string) {
 function nameKey(p: Pick<ImprovPlace, 'name' | 'city'>) {
   return `${fold(p.name.trim())}|${fold(p.city.trim())}`;
 }
+/** A place listed at its site's root owns the domain, so the root's key also covers every page on it.
+ *  Places listed under a path (e.g. a page on a shared host) only match that exact URL. */
 const LISTED = new Set(IMPROV_PLACES.flatMap((p) => [urlKey(p.url), nameKey(p)]));
-const isListed = (p: Suggestion) => LISTED.has(urlKey(p.url)) || LISTED.has(nameKey(p));
+const isListed = (p: Suggestion) =>
+  LISTED.has(urlKey(p.url)) || LISTED.has(urlKey(p.url).split(/[/?#]/)[0]) || LISTED.has(nameKey(p));
 
 /** Case- and diacritic-insensitive ("lodz" finds "Łódź"). */
 function fold(text: string) {

@@ -97,6 +97,22 @@ test.describe('Community — find your stage', () => {
     await expect(page.getByText('Awaiting approval')).toHaveCount(0);
   });
 
+  test('matches a sent place by domain, but keeps ones that are not listed', async ({ page }) => {
+    await page.evaluate(() =>
+      localStorage.setItem(
+        'community.pending',
+        JSON.stringify([
+          { name: 'Mockingbird', city: 'San Diego', countryName: 'USA', kinds: ['theater'], url: 'https://www.mockingbirdimprov.org/classes' },
+          { name: 'Unlisted Improv', city: 'San Diego', countryName: 'USA', kinds: ['theater'], url: 'https://example.org/improv' },
+        ]),
+      ),
+    );
+    await page.reload();
+    await expect(page.getByRole('link', { name: /^Unlisted Improv/ })).toContainText('Awaiting approval');
+    await expect(page.getByRole('link', { name: /^Mockingbird/ })).toHaveCount(1);
+    await expect(page.getByText('Awaiting approval')).toHaveCount(1);
+  });
+
   test('has its own bottom-nav tab and is not a More tool', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await goTo(page, '/wheel');
